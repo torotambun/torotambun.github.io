@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>When AI Changes the Organization, Who Is Prepared to Change With It? &mdash; Dr. Toronata Tambun</title>
+<style>
+  :root {
+    --navy: #1c2340; --blue: #5b8cff; --blue-light: #eef2ff;
+    --violet: #a78bfa; --text: #1a1a2e; --muted: #64748b;
+    --border: #e2e8f0; --sidebar-w: 260px; --train-h: 56px;
+    --green: #10b981; --red: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #f8f9fa; color: var(--text); }
+
+  #sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh; background: var(--navy); color: #cdd5e0; display: flex; flex-direction: column; z-index: 100; overflow-y: auto; padding-bottom: 24px; }
+  #sidebar-title { padding: 72px 18px 16px; font-size: 11px; font-family: Arial, sans-serif; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #7a8aaa; border-bottom: 1px solid rgba(255,255,255,0.08); line-height: 1.5; }
+  #sidebar nav { padding: 12px 0; }
+  .nav-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 18px; cursor: pointer; font-size: 12px; font-family: Arial, sans-serif; color: #8899bb; line-height: 1.4; transition: all 0.2s; border-left: 3px solid transparent; }
+  .nav-item:hover { color: #cdd5e0; background: rgba(91,140,255,0.08); }
+  .nav-item.active { color: #fff; border-left-color: var(--blue); background: rgba(91,140,255,0.12); }
+  .nav-num { font-size: 10px; opacity: 0.5; flex-shrink: 0; margin-top: 2px; font-family: monospace; }
+
+  #trainbar { position: fixed; top: 0; left: var(--sidebar-w); right: 0; height: var(--train-h); background: #111827; display: flex; align-items: center; z-index: 101; overflow-x: auto; padding: 0 16px; gap: 0; scrollbar-width: none; }
+  #trainbar::-webkit-scrollbar { display: none; }
+  .carriage { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 80px; height: 38px; padding: 0 10px; border: 1px solid #334155; border-radius: 3px; cursor: pointer; flex-shrink: 0; font-family: Arial, sans-serif; transition: all 0.2s; background: #1e293b; color: #64748b; }
+  .carriage:hover { border-color: var(--blue); color: #94a3b8; }
+  .carriage.active { background: var(--navy); color: #fff; border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+  .car-num { font-size: 9px; letter-spacing: 0.1em; opacity: 0.6; }
+  .car-label { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; }
+  .coupling { width: 12px; height: 2px; background: #334155; flex-shrink: 0; position: relative; }
+  .coupling::before, .coupling::after { content: ''; position: absolute; width: 1px; height: 6px; background: #334155; top: -2px; }
+  .coupling::before { left: 2px; } .coupling::after { right: 2px; }
+
+  #main { margin-left: var(--sidebar-w); padding-top: var(--train-h); }
+  .slide { min-height: 100vh; padding: 64px 64px 40px; max-width: 980px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; }
+  .slide:last-child { border-bottom: none; }
+  .slide-content { flex: 1; }
+  .slide-footer { text-align: center; padding: 32px 0 8px; font-family: Arial, sans-serif; font-size: 11px; color: #94a3b8; letter-spacing: 0.05em; }
+  #slide-title .slide-footer { color: #475569; }
+
+  #slide-title { background: var(--navy); color: #fff; }
+  .title-venue { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); margin-bottom: 32px; }
+  .title-main { font-size: clamp(28px, 4vw, 48px); line-height: 1.2; font-weight: 400; color: #fff; margin-bottom: 20px; }
+  .title-thesis { font-size: 16px; line-height: 1.7; color: #94a3b8; max-width: 640px; margin-bottom: 48px; font-style: italic; border-left: 3px solid var(--blue); padding-left: 20px; }
+  .title-meta { font-family: Arial, sans-serif; font-size: 13px; color: #64748b; }
+  .title-meta strong { color: #94a3b8; }
+
+  .sec-eyebrow { font-family: Arial, sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+  .sec-title { font-size: clamp(22px, 3vw, 36px); line-height: 1.25; color: var(--navy); margin-bottom: 12px; font-weight: 400; }
+  .sec-lead { font-size: 16px; line-height: 1.75; color: var(--muted); max-width: 680px; margin-bottom: 48px; font-style: italic; }
+
+  .callout { background: var(--blue-light); border-left: 4px solid var(--blue); padding: 20px 24px; margin: 32px 0; border-radius: 0 6px 6px 0; }
+  .callout p { font-size: 15px; line-height: 1.75; color: #1e3a6e; }
+  .callout-label { font-family: Arial, sans-serif; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; font-weight: 700; }
+
+  .warning-callout { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 20px 24px; margin: 32px 0; border-radius: 0 6px 6px 0; }
+  .warning-callout p { font-size: 15px; line-height: 1.75; color: #78350f; }
+  .warning-callout .callout-label { color: #d97706; }
+
+  blockquote { border-left: 3px solid var(--violet); padding: 12px 24px; margin: 28px 0; background: #faf5ff; }
+  blockquote p { font-style: italic; font-size: 17px; line-height: 1.75; color: #4c1d95; }
+  blockquote cite { display: block; margin-top: 8px; font-size: 12px; font-family: Arial, sans-serif; color: var(--muted); font-style: normal; }
+
+  .scqa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
+  .scqa-card { border: 1px solid var(--border); border-radius: 6px; padding: 24px; background: #fff; }
+  .scqa-label { font-family: Arial, sans-serif; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; font-weight: 700; }
+  .scqa-card p { font-size: 14px; line-height: 1.75; }
+  .scqa-card.answer { border-color: var(--blue); background: var(--blue-light); }
+  .scqa-card.answer .scqa-label { color: var(--blue); }
+  .scqa-card.answer p { color: #1e3a6e; }
+
+  .comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+  .comp-grid-2, .comp-grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
+  .comp-card { border: 1px solid var(--border); border-radius: 6px; padding: 28px 24px; background: #fff; position: relative; overflow: hidden; }
+  .comp-num { position: absolute; top: 12px; right: 16px; font-size: 48px; font-weight: 700; color: #f1f5f9; font-family: Arial, sans-serif; line-height: 1; pointer-events: none; }
+  .comp-name { font-weight: 700; font-size: 15px; color: var(--navy); margin-bottom: 10px; }
+  .comp-sub { font-family: Arial, sans-serif; font-size: 11px; color: var(--blue); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+  .comp-body { font-size: 13px; line-height: 1.75; color: #475569; }
+
+  .evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
+  .evidence-card { border: 1px solid var(--border); border-radius: 6px; padding: 24px; background: #fff; }
+  .ev-tag { font-family: monospace; font-size: 11px; color: var(--blue); background: var(--blue-light); display: inline-block; padding: 2px 8px; border-radius: 3px; margin-bottom: 12px; }
+  .ev-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; color: var(--navy); }
+  .ev-body { font-size: 13px; line-height: 1.7; color: #475569; }
+
+  .arith-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 36px; }
+  .arith-card { border: 1px solid var(--border); border-radius: 6px; padding: 28px 32px; background: #fff; }
+  .arith-header { font-weight: 700; font-size: 15px; color: var(--navy); margin-bottom: 12px; }
+  .arith-body { font-size: 14px; line-height: 1.8; color: #374151; }
+
+  .timeline { margin-top: 32px; display: flex; flex-direction: column; gap: 0; }
+  .timeline-item { display: flex; gap: 20px; align-items: stretch; }
+  .timeline-left { display: flex; flex-direction: column; align-items: center; width: 90px; flex-shrink: 0; }
+  .timeline-year { font-family: Arial, sans-serif; font-weight: 700; font-size: 12px; color: var(--navy); background: var(--blue-light); border: 1px solid #c7d9f5; border-radius: 4px; padding: 4px 8px; text-align: center; white-space: nowrap; }
+  .timeline-line { width: 2px; flex: 1; background: var(--border); margin: 4px auto 0; min-height: 16px; }
+  .timeline-item:last-child .timeline-line { display: none; }
+  .timeline-content { padding: 2px 0 20px; flex: 1; }
+  .timeline-title { font-weight: 700; font-size: 14px; color: var(--navy); margin-bottom: 4px; }
+  .timeline-body { font-size: 13px; line-height: 1.65; color: #475569; }
+
+  .diagnosis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
+  .diag-col { border-radius: 6px; padding: 28px; }
+  .diag-col.wrong, .diag-col.missing { background: #fef2f2; border: 1px solid #fecaca; }
+  .diag-col.right, .diag-col.visible { background: #f0fdf4; border: 1px solid #bbf7d0; }
+  .diag-col.neutral { background: #f8fafc; border: 1px solid var(--border); }
+  .diag-header { font-family: Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; }
+  .diag-col.wrong .diag-header, .diag-col.missing .diag-header { color: var(--red); }
+  .diag-col.right .diag-header, .diag-col.visible .diag-header { color: var(--green); }
+  .diag-col.neutral .diag-header { color: var(--muted); }
+  .diag-item { display: flex; gap: 10px; margin-bottom: 12px; font-size: 13px; line-height: 1.6; }
+  .diag-icon { flex-shrink: 0; font-weight: 700; margin-top: 1px; }
+  .diag-col.wrong .diag-icon, .diag-col.missing .diag-icon { color: var(--red); }
+  .diag-col.right .diag-icon, .diag-col.visible .diag-icon { color: var(--green); }
+  .diag-col.neutral .diag-icon { color: var(--muted); }
+
+  .rec-list { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+  .rec-item { display: flex; gap: 20px; align-items: flex-start; }
+  .rec-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-family: Arial, sans-serif; font-weight: 700; font-size: 15px; }
+  .rec-content { flex: 1; }
+  .rec-title { font-weight: 700; font-size: 16px; color: var(--navy); margin-bottom: 8px; }
+  .rec-body { font-size: 14px; line-height: 1.75; color: #374151; }
+
+  .ref-section { margin-top: 24px; }
+  .ref-group-title { font-family: Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; margin-top: 24px; }
+  .ref-entry { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; line-height: 1.7; color: #374151; }
+  .ref-entry:last-child { border-bottom: none; }
+  .ref-num { font-family: monospace; font-size: 11px; color: var(--blue); margin-right: 8px; }
+
+  .body-text { font-size: 16px; line-height: 1.85; color: #374151; max-width: 720px; }
+  .body-text + .body-text { margin-top: 20px; }
+
+  #nav-btns { position: fixed; bottom: 28px; right: 28px; display: flex; flex-direction: column; gap: 8px; z-index: 200; }
+  .nav-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; border: none; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.25); transition: background 0.2s; }
+  .nav-btn:hover { background: #2e3a60; }
+
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #trainbar { left: 0; }
+    #main { margin-left: 0; }
+    .slide { padding: 40px 24px 40px; }
+    .scqa-grid, .comp-grid, .comp-grid-2, .comp-grid-4, .evidence-grid, .diagnosis-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div id="sidebar-title">When AI Changes the Organization</div>
+  <nav>
+    <div class="nav-item active" data-target="slide-title"><span class="nav-num">00</span> Title</div>
+    <div class="nav-item" data-target="slide-01"><span class="nav-num">01</span> Introduction</div>
+    <div class="nav-item" data-target="slide-02"><span class="nav-num">02</span> Framework</div>
+    <div class="nav-item" data-target="slide-03"><span class="nav-num">03</span> Gap</div>
+    <div class="nav-item" data-target="slide-04"><span class="nav-num">04</span> Details</div>
+    <div class="nav-item" data-target="slide-05"><span class="nav-num">05</span> Evidence</div>
+    <div class="nav-item" data-target="slide-06"><span class="nav-num">06</span> Implications</div>
+    <div class="nav-item" data-target="slide-07"><span class="nav-num">07</span> Conclusion</div>
+    <div class="nav-item" data-target="slide-08"><span class="nav-num">08</span> References</div>
+  </nav>
+</aside>
+
+<div id="trainbar">
+  <div class="carriage active" data-target="slide-title"><div class="car-num">00</div><div class="car-label">Title</div></div>
+  <div class="coupling"></div>
+  <div class="carriage" data-target="slide-01"><div class="car-num">01</div><div class="car-label">Introduction</div></div>
+  <div class="coupling"></div>
+  <div class="carriage" data-target="slide-02"><div class="car-num">02</div><div class="car-label">Framework</div></div>
+  <div class="coupling"></div>
+  <div class="carriage" data-target="slide-03"><div class="car-num">03</div><div class="car-label">Gap</div></div>
+  <div class="coupling"></div>
+  <div class="carriage" data-target="slide-04"><div class="car-num">04</div><div class="car-label">Details</div></div>
+  <div class="coupling"></div>
+  <div class="carriage" data-target="slide-05"><div class="car-num">05</div><div class="car-label">Evidence</div></div>
+  <div class="coupling"></div>
+  <div class="carriage" data-target="slide-06"><div class="car-num">06</div><div class="car-label">Implications</div></div>
+  <div class="coupling"></div>
+  <div class="carriage" data-target="slide-07"><div class="car-num">07</div><div class="car-label">Conclusion</div></div>
+  <div class="coupling"></div>
+  <div class="carriage" data-target="slide-08"><div class="car-num">08</div><div class="car-label">References</div></div>
+</div>
+
+<div id="main">
+
+  <section class="slide" id="slide-title">
+    <div class="slide-content">
+      <div class="title-venue">LinkedIn Article &nbsp;&middot;&nbsp; AI and Organizations &nbsp;&middot;&nbsp; 6 November 2026</div>
+      <h1 class="title-main">When AI Changes the Organization, Who Is Prepared to Change With It?</h1>
+      <p class="title-thesis">AI can perform its assigned tasks while the organization around it stays unprepared to operate differently. Before deciding whom to retain or replace, management must define the work AI changes, give people the evidence and authority to oversee it, and examine whether its own unchanged procedures obstruct the value it commissioned.</p>
+      <div class="title-meta"><strong>Dr. Toronata Tambun</strong><br>Director, Yayasan Mens et Manus</div>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+  <section class="slide" id="slide-01">
+    <div class="slide-content">
+      <div class="sec-eyebrow">Introduction</div>
+      <h2 class="sec-title">Organizations can buy AI to change how people work, yet keep the evaluations, approvals and authority structures of the old operating model.</h2>
+      <p class="sec-lead">"These contradictions become consequential when management discovers that the technology can perform its assigned tasks but the organization is not prepared to operate differently."</p>
+      <div class="scqa-grid">
+        <div class="scqa-card">
+          <div class="scqa-label">Situation</div>
+          <p>Research shows that value from technology depends on complementary organizational investments (Brynjolfsson &amp; Hitt, 2000) and that AI adoption can require adjustments across interconnected decisions (Agrawal et al., 2024).</p>
+        </div>
+        <div class="scqa-card">
+          <div class="scqa-label">Complication</div>
+          <p>An organization may commission an autonomous agent to improve decisions "yet preserve approval procedures that prevent the agent from exercising its intended functions."</p>
+        </div>
+        <div class="scqa-card">
+          <div class="scqa-label">Question</div>
+          <p>"which capabilities must an organization preserve, develop, or acquire when AI changes how work is organized?"</p>
+        </div>
+        <div class="scqa-card answer">
+          <div class="scqa-label">Answer</div>
+          <p>The argument "does not presume that adaptation always warrants replacing employees or that every objection to AI represents resistance."</p>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+  <section class="slide" id="slide-02">
+    <div class="slide-content">
+      <div class="sec-eyebrow">Framework</div>
+      <h2 class="sec-title">A faster recommendation is not a faster, better decision, because AI shifts employees from routine output to exceptions, disputes and intervention.</h2>
+      <p class="sec-lead">Raisch and Krakowski (2021) distinguish automation, where machines take over tasks, from augmentation, where humans work with intelligent systems.</p>
+      <p class="body-text">An agent that recommends faster "may expose delays in approval, unreliable information flows, or responsibilities distributed across departmental boundaries." The net gain depends on whether surrounding activities can respond.</p>
+      <p class="body-text">An employee who stops preparing routine analyses may take on exceptions, disputed recommendations and intervention. "Evaluating that employee entirely through former output measures would ignore the change in responsibilities."</p>
+      <p class="body-text">"Adaptability therefore concerns the capacity to apply expertise under changed conditions, not merely enthusiasm for new software." Not every employee must become an AI engineer.</p>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+  <section class="slide" id="slide-03">
+    <div class="slide-content">
+      <div class="sec-eyebrow">Gap</div>
+      <h2 class="sec-title">Employers can remove the practice that keeps judgment sharp while still expecting employees to supervise autonomous decisions competently.</h2>
+      <p class="sec-lead">Mitchell et al. (2026) argue that reduced participation in an agent’s operations may undermine situational awareness and scrutiny, a position paper that proposes risks rather than proving a universal effect.</p>
+      <p class="body-text">Uncritical approvals become a misleading signal of success only if they feed evaluation or redesign. "The feedback remains conditional. A click does not automatically retrain an agent."</p>
+      <p class="body-text">"Reliable oversight requires relevant knowledge, independent evidence, sufficient review time, and authority to intervene." A reviewer rewarded for throughput has little incentive to investigate an uncertain result.</p>
+      <p class="body-text">Cognitive forcing functions can reduce overreliance on AI, at a cost in effort (Buçinca et al., 2021). "Workforce evaluation must therefore distinguish quick approval from demonstrated ability to recognize errors and justify intervention."</p>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+  <section class="slide" id="slide-04">
+    <div class="slide-content">
+      <div class="sec-eyebrow">Details</div>
+      <h2 class="sec-title">An employee who flags an unreliable AI action may be showing the judgment the future organization needs, which differs from refusing supported new duties.</h2>
+      <p class="sec-lead">Vuori et al. (2026) found that members who manipulated, restricted or withheld information degraded the data and the AI’s performance, which "does not establish that all employee reservations are unjustified."</p>
+      <div class="diagnosis-grid">
+        <div class="diag-col right">
+          <div class="diag-header">Critical scrutiny</div>
+          <div class="diag-item"><span class="diag-icon">&#10003;</span><span>Identifies an unreliable AI action, even if it delays release</span></div>
+          <div class="diag-item"><span class="diag-icon">&#10003;</span><span>Raises concerns about unreliable decisions or inappropriate monitoring</span></div>
+          <div class="diag-item"><span class="diag-icon">&#10003;</span><span>Questions assumptions while preserving valid occupational expertise</span></div>
+          <div class="diag-item"><span class="diag-icon">&#10003;</span><span>May reveal technical or governance deficiencies management must correct</span></div>
+        </div>
+        <div class="diag-col wrong">
+          <div class="diag-header">Persistent refusal</div>
+          <div class="diag-item"><span class="diag-icon">&#10007;</span><span>Declines to acquire competencies for legitimate responsibilities</span></div>
+          <div class="diag-item"><span class="diag-icon">&#10007;</span><span>Persists after adequate support and clear justification</span></div>
+          <div class="diag-item"><span class="diag-icon">&#10007;</span><span>Withholds information the system depends on</span></div>
+          <div class="diag-item"><span class="diag-icon">&#10007;</span><span>Fails clearly justified responsibilities over time</span></div>
+        </div>
+      </div>
+      <div class="warning-callout">
+        <div class="callout-label">Establish which it is</div>
+        <p>"Without that distinction, a workforce decision may penalize valuable critical scrutiny while rewarding uncritical agreement."</p>
+      </div>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+  <section class="slide" id="slide-05">
+    <div class="slide-content">
+      <div class="sec-eyebrow">Evidence</div>
+      <h2 class="sec-title">Expert feedback that arrives late often reveals undocumented knowledge, so it must be classified before anyone treats it as a defect or a fee.</h2>
+      <p class="sec-lead">"An implemented agent may meet written requirements yet fail expectations that have remained tacit."</p>
+      <p class="body-text">Disputed agent behaviour may come from ambiguous instructions, unreliable retrieval, incorrect tool arguments, application defects or incomplete workflow rules. "A prompt revision cannot substitute for diagnosis when the problem lies in business logic or authorization."</p>
+      <p class="body-text">A defect against agreed criteria may be corrected within existing obligations; an unspecified requirement needs examination of what was agreed; a scope change needs authorization. "Additional work is not automatically chargeable."</p>
+      <p class="body-text">"Late feedback may therefore reveal an organizational knowledge problem rather than merely a failure of software execution." Specialists can recognise unacceptable behaviour before they can state the rule (Al-Alshaikh et al., 2020).</p>
+      <div class="warning-callout">
+        <div class="callout-label">Timing is not liability</div>
+        <p>"Discovery timing alone establishes neither fault nor contractual liability."</p>
+      </div>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+  <section class="slide" id="slide-06">
+    <div class="slide-content">
+      <div class="sec-eyebrow">Implications</div>
+      <h2 class="sec-title">Workforce decisions should start from the demonstrable requirements of the future role, separating people to develop, roles to redesign and gaps to hire for.</h2>
+      <p class="sec-lead">Management must first define which decisions stay human, which the agent may execute, what evidence supports supervision, and how accountability is allocated.</p>
+      <div class="arith-grid">
+        <div class="arith-card">
+          <div class="arith-header">1 &nbsp;&middot;&nbsp; Develop</div>
+          <div class="arith-body">"Existing employees may possess valuable domain knowledge and be capable of acquiring new evaluation or coordination skills."</div>
+        </div>
+        <div class="arith-card">
+          <div class="arith-header">2 &nbsp;&middot;&nbsp; Redesign</div>
+          <div class="arith-body">Some roles change because automated execution alters the tasks, "making an old performance measure inappropriate."</div>
+        </div>
+        <div class="arith-card">
+          <div class="arith-header">3 &nbsp;&middot;&nbsp; Acquire</div>
+          <div class="arith-body">"Other responsibilities may require specialized capabilities not currently available within the team."</div>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="callout-label">What does not count</div>
+        <p>An experienced employee is not unsuitable "merely for questioning an AI implementation", and attendance at reskilling sessions is not proof of competence. Decisions must also comply with employment obligations.</p>
+      </div>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+  <section class="slide" id="slide-07">
+    <div class="slide-content">
+      <div class="sec-eyebrow">Conclusion</div>
+      <h2 class="sec-title">Management resistance can hide in unchanged procedures, so leaders must test their own structures before judging who belongs in the organization AI creates.</h2>
+      <p class="sec-lead">"Management resistance can be less visible than employee resistance because it is often expressed through unchanged procedures rather than explicit rejection."</p>
+      <blockquote>
+        <p>If AI changes how an organization thinks, decides, and operates, what kind of people should management retain and develop to deliver the change and work effectively within the organization that emerges?</p>
+        <cite>&mdash; Dr. Toronata Tambun, When AI Changes the Organization</cite>
+      </blockquote>
+      <div class="arith-grid">
+        <div class="arith-card">
+          <div class="arith-header">A reciprocal change</div>
+          <div class="arith-body">"AI implementation reveals which processes and competencies require revision, while the organization's capacity to revise them determines how much value the AI can ultimately create."</div>
+        </div>
+        <div class="arith-card">
+          <div class="arith-header">What good employees are</div>
+          <div class="arith-body">"Past success may reflect mastery of procedures that AI will alter", while future contribution depends on preserving expertise, evaluating automated decisions and learning new responsibilities.</div>
+        </div>
+        <div class="arith-card">
+          <div class="arith-header">Not delegable</div>
+          <div class="arith-body">"The decision cannot be delegated to the software development team, nor can unsuccessful organizational adoption be attributed automatically to technical defects."</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+  <section class="slide" id="slide-08">
+    <div class="slide-content">
+      <div class="sec-eyebrow">References</div>
+      <h2 class="sec-title">Sources cited in the article, in APA 7th.</h2>
+      <div class="ref-section">
+        <div class="ref-group-title">References, as cited in the article</div>
+        <div class="ref-entry"><span class="ref-num">[1]</span>Agrawal, A., Gans, J. S., &amp; Goldfarb, A. (2024). Artificial intelligence adoption and system-wide change. <em>Journal of Economics &amp;amp; Management Strategy, 33</em>(2), 327–337. https://doi.org/10.1111/jems.12521</div>
+        <div class="ref-entry"><span class="ref-num">[2]</span>Al-Alshaikh, H. A., Mirza, A. A., &amp; Alsalamah, H. A. (2020). Extended rationale-based model for tacit knowledge elicitation in requirements elicitation context. <em>IEEE Access, 8</em>, 60801–60810. https://doi.org/10.1109/ACCESS.2020.2982837</div>
+        <div class="ref-entry"><span class="ref-num">[3]</span>Brynjolfsson, E., &amp; Hitt, L. M. (2000). Beyond computation: Information technology, organizational transformation and business performance. <em>Journal of Economic Perspectives, 14</em>(4), 23–48. https://doi.org/10.1257/jep.14.4.23</div>
+        <div class="ref-entry"><span class="ref-num">[4]</span>Buçinca, Z., Malaya, M. B., &amp; Gajos, K. Z. (2021). To trust or to think: Cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making. <em>Proceedings of the ACM on Human-Computer Interaction, 5</em>(CSCW1), Article 188. https://doi.org/10.1145/3449287</div>
+        <div class="ref-entry"><span class="ref-num">[5]</span>Chen, A., Yang, T. A., Ma, J., &amp; Lu, Y. (2023). Employees' learning behavior in the context of AI collaboration: A perspective on the job demand-control model. <em>Industrial Management &amp;amp; Data Systems, 123</em>(8), 2169–2193. https://doi.org/10.1108/IMDS-04-2022-0221</div>
+        <div class="ref-entry"><span class="ref-num">[6]</span>Dasanayake, S., Aaramaa, S., Markkula, J., &amp; Oivo, M. (2019). Impact of requirements volatility on software architecture: How do software teams keep up with ever-changing requirements? <em>Journal of Software: Evolution and Process, 31</em>(6), Article e2160. https://doi.org/10.1002/smr.2160</div>
+        <div class="ref-entry"><span class="ref-num">[7]</span>Gajos, K. Z., &amp; Mamykina, L. (2022). Do people engage cognitively with AI? Impact of AI assistance on incidental learning. <em>Proceedings of the 27th International Conference on Intelligent User Interfaces</em>, 794–806. https://doi.org/10.1145/3490099.3511138</div>
+        <div class="ref-entry"><span class="ref-num">[8]</span>Jöhnk, J., Weißert, M., &amp; Wyrtki, K. (2021). Ready or not, AI comes: An interview study of organizational AI readiness factors. <em>Business &amp;amp; Information Systems Engineering, 63</em>(1), 5–20. https://doi.org/10.1007/s12599-020-00676-7</div>
+        <div class="ref-entry"><span class="ref-num">[9]</span>McGee, S., &amp; Greer, D. (2012). Towards an understanding of the causes and effects of software requirements change: Two case studies. <em>Requirements Engineering, 17</em>(2), 133–155. https://doi.org/10.1007/s00766-012-0149-0</div>
+        <div class="ref-entry"><span class="ref-num">[10]</span>Mitchell, M., Ghosh, A., &amp; Passi, S. (2026). <em>AI agents push humans out of the loop</em> (Version 3) [Position paper]. arXiv:2608.23642.</div>
+        <div class="ref-entry"><span class="ref-num">[11]</span>Park, S., &amp; Park, S. (2019). Employee adaptive performance and its antecedents: Review and synthesis. <em>Human Resource Development Review, 18</em>(3), 294–324. https://doi.org/10.1177/1534484319836315</div>
+        <div class="ref-entry"><span class="ref-num">[12]</span>Peng, J., Li, M., Wang, Z., &amp; Lin, Y. (2021). Transformational leadership and employees' reactions to organizational change: Evidence from a meta-analysis. <em>The Journal of Applied Behavioral Science, 57</em>(3), 369–397. https://doi.org/10.1177/0021886320920366</div>
+        <div class="ref-entry"><span class="ref-num">[13]</span>Raisch, S., &amp; Krakowski, S. (2021). Artificial intelligence and management: The automation–augmentation paradox. <em>Academy of Management Review, 46</em>(1), 192–210. https://doi.org/10.5465/amr.2018.0072</div>
+        <div class="ref-entry"><span class="ref-num">[14]</span>Vuori, N., Burkhard, B., &amp; Pitkäranta, L. (2026). It's amazing, but terrifying! Unveiling the combined effect of emotional and cognitive trust on organizational members' behaviours, AI performance, and adoption. <em>Journal of Management Studies, 63</em>(2), 473–514. https://doi.org/10.1111/joms.13177</div>
+        <div class="ref-entry"><span class="ref-num">[15]</span>Weber, M., Engert, M., Schaffer, N., Weking, J., &amp; Krcmar, H. (2023). Organizational capabilities for AI implementation: Coping with inscrutability and data dependency in AI. <em>Information Systems Frontiers, 25</em>(4), 1549–1569. https://doi.org/10.1007/s10796-022-10297-y</div>
+        <div class="ref-group-title">Notes on this reference list</div>
+        <div class="ref-entry"><span class="ref-num">[16]</span>Weber et al. (2023) appears in the article’s reference list but is not cited in its body; it is kept as printed.</div>
+        <div class="ref-group-title">Source Article</div>
+        <div class="ref-entry"><span class="ref-num">[17]</span>Tambun, T. (2026, November 6). <em>When AI Changes the Organization, Who Is Prepared to Change With It?</em> [LinkedIn article]. LinkedIn. <a href="https://www.linkedin.com/pulse/when-ai-changes-organization-who-prepared-change-toronata-tambun-4bogc" target="_blank" rel="noopener">https://www.linkedin.com/pulse/when-ai-changes-organization-who-prepared-change-toronata-tambun-4bogc</a></div>
+      </div>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+</div>
+
+<div id="nav-btns">
+  <button class="nav-btn" id="btn-up">&uarr;</button>
+  <button class="nav-btn" id="btn-down">&darr;</button>
+</div>
+
+<script>
+  const SECTIONS = ["slide-title", "slide-01", "slide-02", "slide-03", "slide-04", "slide-05", "slide-06", "slide-07", "slide-08"];
+  let activeIdx = 0;
+  function setActive(id) {
+    const idx = SECTIONS.indexOf(id); if (idx === -1) return; activeIdx = idx;
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.target === id));
+    const bar = document.getElementById('trainbar');
+    document.querySelectorAll('.carriage').forEach(c => c.classList.toggle('active', c.dataset.target === id));
+    const activeC = bar.querySelector('.carriage.active');
+    if (activeC) bar.scrollTo({ left: activeC.offsetLeft - bar.offsetWidth/2 + activeC.offsetWidth/2, behavior: 'smooth' });
+  }
+  const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }); }, { threshold: 0.35 });
+  SECTIONS.forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el); });
+  document.querySelectorAll('.nav-item, .carriage').forEach(el => {
+    el.addEventListener('click', () => document.getElementById(el.dataset.target)?.scrollIntoView({ behavior: 'smooth' }));
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); document.getElementById(SECTIONS[Math.min(activeIdx+1,SECTIONS.length-1)])?.scrollIntoView({ behavior:'smooth' }); }
+    if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); document.getElementById(SECTIONS[Math.max(activeIdx-1,0)])?.scrollIntoView({ behavior:'smooth' }); }
+  });
+  document.getElementById('btn-down').addEventListener('click', () => document.getElementById(SECTIONS[Math.min(activeIdx+1,SECTIONS.length-1)])?.scrollIntoView({ behavior:'smooth' }));
+  document.getElementById('btn-up').addEventListener('click', () => document.getElementById(SECTIONS[Math.max(activeIdx-1,0)])?.scrollIntoView({ behavior:'smooth' }));
+</script>
+</body>
+</html>
