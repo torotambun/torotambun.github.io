@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can patriotism fix our flaws? &mdash; Dr. Toronata Tambun</title>
+<style>
+  :root {
+    --navy: #1c2340; --blue: #5b8cff; --blue-light: #eef2ff;
+    --violet: #a78bfa; --text: #1a1a2e; --muted: #64748b;
+    --border: #e2e8f0; --sidebar-w: 260px; --train-h: 56px;
+    --green: #10b981; --red: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #f8f9fa; color: var(--text); }
+
+  #sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh; background: var(--navy); color: #cdd5e0; display: flex; flex-direction: column; z-index: 100; overflow-y: auto; padding-bottom: 24px; }
+  #sidebar-title { padding: 72px 18px 16px; font-size: 11px; font-family: Arial, sans-serif; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #7a8aaa; border-bottom: 1px solid rgba(255,255,255,0.08); line-height: 1.5; }
+  #sidebar nav { padding: 12px 0; }
+  .nav-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 18px; cursor: pointer; font-size: 12px; font-family: Arial, sans-serif; color: #8899bb; line-height: 1.4; transition: all 0.2s; border-left: 3px solid transparent; }
+  .nav-item:hover { color: #cdd5e0; background: rgba(91,140,255,0.08); }
+  .nav-item.active { color: #fff; border-left-color: var(--blue); background: rgba(91,140,255,0.12); }
+  .nav-num { font-size: 10px; opacity: 0.5; flex-shrink: 0; margin-top: 2px; font-family: monospace; }
+
+  #trainbar { position: fixed; top: 0; left: var(--sidebar-w); right: 0; height: var(--train-h); background: #111827; display: flex; align-items: center; z-index: 101; overflow-x: auto; padding: 0 16px; gap: 0; scrollbar-width: none; }
+  #trainbar::-webkit-scrollbar { display: none; }
+  .carriage { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 80px; height: 38px; padding: 0 10px; border: 1px solid #334155; border-radius: 3px; cursor: pointer; flex-shrink: 0; font-family: Arial, sans-serif; transition: all 0.2s; background: #1e293b; color: #64748b; }
+  .carriage:hover { border-color: var(--blue); color: #94a3b8; }
+  .carriage.active { background: var(--navy); color: #fff; border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+  .car-num { font-size: 9px; letter-spacing: 0.1em; opacity: 0.6; }
+  .car-label { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; }
+  .coupling { width: 12px; height: 2px; background: #334155; flex-shrink: 0; position: relative; }
+  .coupling::before, .coupling::after { content: ''; position: absolute; width: 1px; height: 6px; background: #334155; top: -2px; }
+  .coupling::before { left: 2px; } .coupling::after { right: 2px; }
+
+  #main { margin-left: var(--sidebar-w); padding-top: var(--train-h); }
+  .slide { min-height: 100vh; padding: 64px 64px 40px; max-width: 980px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; }
+  .slide:last-child { border-bottom: none; }
+  .slide-content { flex: 1; }
+  .slide-footer { text-align: center; padding: 32px 0 8px; font-family: Arial, sans-serif; font-size: 11px; color: #94a3b8; letter-spacing: 0.05em; }
+  #slide-title .slide-footer { color: #475569; }
+
+  #slide-title { background: var(--navy); color: #fff; }
+  .title-venue { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); margin-bottom: 32px; }
+  .title-main { font-size: clamp(28px, 4vw, 48px); line-height: 1.2; font-weight: 400; color: #fff; margin-bottom: 20px; }
+  .title-thesis { font-size: 16px; line-height: 1.7; color: #94a3b8; max-width: 640px; margin-bottom: 48px; font-style: italic; border-left: 3px solid var(--blue); padding-left: 20px; }
+  .title-meta { font-family: Arial, sans-serif; font-size: 13px; color: #64748b; }
+  .title-meta strong { color: #94a3b8; }
+
+  .sec-eyebrow { font-family: Arial, sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+  .sec-title { font-size: clamp(22px, 3vw, 36px); line-height: 1.25; color: var(--navy); margin-bottom: 12px; font-weight: 400; }
+  .sec-lead { font-size: 16px; line-height: 1.75; color: var(--muted); max-width: 680px; margin-bottom: 48px; font-style: italic; }
+
+  .callout { background: var(--blue-light); border-left: 4px solid var(--blue); padding: 20px 24px; margin: 32px 0; border-radius: 0 6px 6px 0; }
+  .callout p { font-size: 15px; line-height: 1.75; color: #1e3a6e; }
+  .callout-label { font-family: Arial, sans-serif; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; font-weight: 700; }
+
+  .warning-callout { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 20px 24px; margin: 32px 0; border-radius: 0 6px 6px 0; }
+  .warning-callout p { font-size: 15px; line-height: 1.75; color: #78350f; }
+  .warning-callout .callout-label { color: #d97706; }
+
+  blockquote { border-left: 3px solid var(--violet); padding: 12px 24px; margin: 28px 0; background: #faf5ff; }
+  blockquote p { font-style: italic; font-size: 17px; line-height: 1.75; color: #4c1d95; }
+  blockquote cite { display: block; margin-top: 8px; font-size: 12px; font-family: Arial, sans-serif; color: var(--muted); font-style: normal; }
+
+  .scqa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
+  .scqa-card { border: 1px solid var(--border); border-radius: 6px; padding: 24px; background: #fff; }
+  .scqa-label { font-family: Arial, sans-serif; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; font-weight: 700; }
+  .scqa-card p { font-size: 14px; line-height: 1.75; }
+  .scqa-card.answer { border-color: var(--blue); background: var(--blue-light); }
+  .scqa-card.answer .scqa-label { color: var(--blue); }
+  .scqa-card.answer p { color: #1e3a6e; }
+
+  .comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+  .comp-grid-2, .comp-grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
+  .comp-card { border: 1px solid var(--border); border-radius: 6px; padding: 28px 24px; background: #fff; position: relative; overflow: hidden; }
+  .comp-num { position: absolute; top: 12px; right: 16px; font-size: 48px; font-weight: 700; color: #f1f5f9; font-family: Arial, sans-serif; line-height: 1; pointer-events: none; }
+  .comp-name { font-weight: 700; font-size: 15px; color: var(--navy); margin-bottom: 10px; }
+  .comp-sub { font-family: Arial, sans-serif; font-size: 11px; color: var(--blue); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+  .comp-body { font-size: 13px; line-height: 1.75; color: #475569; }
+
+  .evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
+  .evidence-card { border: 1px solid var(--border); border-radius: 6px; padding: 24px; background: #fff; }
+  .ev-tag { font-family: monospace; font-size: 11px; color: var(--blue); background: var(--blue-light); display: inline-block; padding: 2px 8px; border-radius: 3px; margin-bottom: 12px; }
+  .ev-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; color: var(--navy); }
+  .ev-body { font-size: 13px; line-height: 1.7; color: #475569; }
+
+  .arith-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 36px; }
+  .arith-card { border: 1px solid var(--border); border-radius: 6px; padding: 28px 32px; background: #fff; }
+  .arith-header { font-weight: 700; font-size: 15px; color: var(--navy); margin-bottom: 12px; }
+  .arith-body { font-size: 14px; line-height: 1.8; color: #374151; }
+
+  .timeline { margin-top: 32px; display: flex; flex-direction: column; gap: 0; }
+  .timeline-item { display: flex; gap: 20px; align-items: stretch; }
+  .timeline-left { display: flex; flex-direction: column; align-items: center; width: 90px; flex-shrink: 0; }
+  .timeline-year { font-family: Arial, sans-serif; font-weight: 700; font-size: 12px; color: var(--navy); background: var(--blue-light); border: 1px solid #c7d9f5; border-radius: 4px; padding: 4px 8px; text-align: center; white-space: nowrap; }
+  .timeline-line { width: 2px; flex: 1; background: var(--border); margin: 4px auto 0; min-height: 16px; }
+  .timeline-item:last-child .timeline-line { display: none; }
+  .timeline-content { padding: 2px 0 20px; flex: 1; }
+  .timeline-title { font-weight: 700; font-size: 14px; color: var(--navy); margin-bottom: 4px; }
+  .timeline-body { font-size: 13px; line-height: 1.65; color: #475569; }
+
+  .diagnosis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
+  .diag-col { border-radius: 6px; padding: 28px; }
+  .diag-col.wrong, .diag-col.missing { background: #fef2f2; border: 1px solid #fecaca; }
+  .diag-col.right, .diag-col.visible { background: #f0fdf4; border: 1px solid #bbf7d0; }
+  .diag-col.neutral { background: #f8fafc; border: 1px solid var(--border); }
+  .diag-header { font-family: Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; }
+  .diag-col.wrong .diag-header, .diag-col.missing .diag-header { color: var(--red); }
+  .diag-col.right .diag-header, .diag-col.visible .diag-header { color: var(--green); }
+  .diag-col.neutral .diag-header { color: var(--muted); }
+  .diag-item { display: flex; gap: 10px; margin-bottom: 12px; font-size: 13px; line-height: 1.6; }
+  .diag-icon { flex-shrink: 0; font-weight: 700; margin-top: 1px; }
+  .diag-col.wrong .diag-icon, .diag-col.missing .diag-icon { color: var(--red); }
+  .diag-col.right .diag-icon, .diag-col.visible .diag-icon { color: var(--green); }
+  .diag-col.neutral .diag-icon { color: var(--muted); }
+
+  .rec-list { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+  .rec-item { display: flex; gap: 20px; align-items: flex-start; }
+  .rec-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-family: Arial, sans-serif; font-weight: 700; font-size: 15px; }
+  .rec-content { flex: 1; }
+  .rec-title { font-weight: 700; font-size: 16px; color: var(--navy); margin-bottom: 8px; }
+  .rec-body { font-size: 14px; line-height: 1.75; color: #374151; }
+
+  .ref-section { margin-top: 24px; }
+  .ref-group-title { font-family: Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; margin-top: 24px; }
+  .ref-entry { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; line-height: 1.7; color: #374151; }
+  .ref-entry:last-child { border-bottom: none; }
+  .ref-num { font-family: monospace; font-size: 11px; color: var(--blue); margin-right: 8px; }
+
+  .body-text { font-size: 16px; line-height: 1.85; color: #374151; max-width: 720px; }
+  .body-text + .body-text { margin-top: 20px; }
+
+  #nav-btns { position: fixed; bottom: 28px; right: 28px; display: flex; flex-direction: column; gap: 8px; z-index: 200; }
+  .nav-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; border: none; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.25); transition: background 0.2s; }
+  .nav-btn:hover { background: #2e3a60; }
+
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #trainbar { left: 0; }
+    #main { margin-left: 0; }
+    .slide { padding: 40px 24px 40px; }
+    .scqa-grid, .comp-grid, .comp-grid-2, .comp-grid-4, .evidence-grid, .diagnosis-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div id="sidebar-title">Can patriotism fix our flaws?</div>
+  <nav>
+    <div class="nav-item active" data-target="slide-title"><span class="nav-num">00</span> Title</div>
+    <div class="nav-item" data-target="slide-01"><span class="nav-num">01</span> Introduction</div>
+    <div class="nav-item" data-target="slide-02"><span class="nav-num">02</span> Framework</div>
+    <div class="nav-item" data-target="slide-03"><span class="nav-num">03</span> Evidence</div>
+    <div class="nav-item" data-target="slide-04"><span class="nav-num">04</span> Details</div>
+    <div class="nav-item" data-target="slide-05"><span class="nav-num">05</span> Framework</div>
+    <div class="nav-item" data-target="slide-06"><span class="nav-num">06</span> Gap</div>
+    <div class="nav-item" data-target="slide-07"><span class="nav-num">07</span> Recommendations</div>
+    <div class="nav-item" data-target="slide-08"><span class="nav-num">08</span> References</div>
+  </nav>
+</aside>
+
+<div id="trainbar">
+  <div class="carriage active" data-target="slide-title"><div class="car-num">00</div><div class="car-label">Title</div></div>
+  <div class="coupling"></div>
+  <div class="carriage" data-target="slide-01"><div class="car-num">01</div><div class="car-label">Introduction</div></div>
+  <div class="coupling"></div>
+  <div class="carriage" data-target="slide-02"><div class="car-num">02</div><div class="car-label">Framework</div></div>
+  <div class="coupling"></div>
+  <div class="carriage" data-target="slide-03"><div class="car-num">03</div><div class="car-label">Evidence</div></div>
+  <div class="coupling"></div>
+  <div class="carriage" data-target="slide-04"><div class="car-num">04</div><div class="car-label">Details</div></div>
+  <div class="coupling"></div>
+  <div class="carriage" data-target="slide-05"><div class="car-num">05</div><div class="car-label">Framework</div></div>
+  <div class="coupling"></div>
+  <div class="carriage" data-target="slide-06"><div class="car-num">06</div><div class="car-label">Gap</div></div>
+  <div class="coupling"></div>
+  <div class="carriage" data-target="slide-07"><div class="car-num">07</div><div class="car-label">Recommendations</div></div>
+  <div class="coupling"></div>
+  <div class="carriage" data-target="slide-08"><div class="car-num">08</div><div class="car-label">References</div></div>
+</div>
+
+<div id="main">
+
+  <section class="slide" id="slide-title">
+    <div class="slide-content">
+      <div class="title-venue">The Jakarta Post &nbsp;&middot;&nbsp; Capital Markets · Governance &nbsp;&middot;&nbsp; 28 November 2026</div>
+      <h1 class="title-main">Can patriotism fix our flaws?</h1>
+      <p class="title-thesis">Declaring that Indonesia fears no one does not explain why investors were already selling bank shares before MSCI’s warning. The questions that matter are bank capital after dividends, Danantara’s reliance on those dividends, and disclosure that shows who owns what and how prices form.</p>
+      <div class="title-meta"><strong>Dr. Toronata Tambun</strong><br>Director, Yayasan Mens et Manus</div>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+  <section class="slide" id="slide-01">
+    <div class="slide-content">
+      <div class="sec-eyebrow">Introduction</div>
+      <h2 class="sec-title">Answering MSCI with a declaration of fearlessness turned a dispute over market conditions into a test of national resolve.</h2>
+      <p class="sec-lead">At the Oct. 21 cabinet meeting, President Prabowo Subianto declared: "The Indonesian nation fears no one and will not be cowed".</p>
+      <div class="scqa-grid">
+        <div class="scqa-card">
+          <div class="scqa-label">Situation</div>
+          <p>MSCI had warned of a potential market classification downgrade. According to Reuters and CNA, the President accused the index provider of attempting to intimidate the country.</p>
+        </div>
+        <div class="scqa-card">
+          <div class="scqa-label">Complication</div>
+          <p>"Yet investors had been selling Indonesian bank shares well before MSCI’s October announcement."</p>
+        </div>
+        <div class="scqa-card">
+          <div class="scqa-label">Question</div>
+          <p>"What would actually give those investors a reason to return?"</p>
+        </div>
+        <div class="scqa-card answer">
+          <div class="scqa-label">Answer</div>
+          <p>"Declarations of fearlessness neither explain that earlier withdrawal nor demonstrate what Indonesia has corrected."</p>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+  <section class="slide" id="slide-02">
+    <div class="slide-content">
+      <div class="sec-eyebrow">Framework</div>
+      <h2 class="sec-title">Defensive routines settle on a single external culprit, which leaves the feedback loops behind economic pressure unexamined.</h2>
+      <p class="sec-lead">"Across these episodes lies a pattern resembling institutional muscle memory."</p>
+      <p class="body-text">The same habit appeared when the rupiah approached 20,000 per US dollar: calls to replace officials left the structural conditions behind currency vulnerability untouched.</p>
+      <p class="body-text">Schein locates culture’s deepest influence in shared assumptions people take for granted. "When defensive reactions become routine, officials often settle on a linear explanation: A single external event caused the damage."</p>
+      <p class="body-text">"Government policy shapes corporate behavior, investors react, and their reactions alter the conditions policymakers must confront." Naming a culprit yields remedies that fail to resolve those loops.</p>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+  <section class="slide" id="slide-03">
+    <div class="slide-content">
+      <div class="sec-eyebrow">Evidence</div>
+      <h2 class="sec-title">The October drop came on top of a longer exit, with net foreign selling of Rp 28.2 trillion in BCA and Rp 13.3 trillion in Mandiri during 2025.</h2>
+      <p class="sec-lead">"Sell-offs had already been underway long before October."</p>
+      <div class="evidence-grid">
+        <div class="evidence-card">
+          <div class="ev-tag">REPORTED A</div>
+          <div class="ev-title">A warning, not a downgrade</div>
+          <div class="ev-body">MSCI proposed a consultation on moving Indonesia from emerging-market to standalone-market status.</div>
+        </div>
+        <div class="evidence-card">
+          <div class="ev-tag">REPORTED B</div>
+          <div class="ev-title">Oct. 16</div>
+          <div class="ev-body">The Jakarta Composite Index subsequently fell 11.57 percent (IDNFinancials); Mandiri, BRI and BCA each lost roughly 14.8 percent that day (Kontan).</div>
+        </div>
+        <div class="evidence-card">
+          <div class="ev-tag">REPORTED C</div>
+          <div class="ev-title">By May 2026</div>
+          <div class="ev-body">Market reports had documented substantial declines in bank shares from earlier highs.</div>
+        </div>
+        <div class="evidence-card">
+          <div class="ev-tag">REPORTED D</div>
+          <div class="ev-title">During 2025</div>
+          <div class="ev-body">MNC Sekuritas recorded net foreign selling of Rp 28.2 trillion (US$1.5 billion) in BCA and Rp 13.3 trillion in Mandiri.</div>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="callout-label">When, not why</div>
+        <p>"Those figures establish when investors exited, though not why." An explanation must cover the prior selling, the earlier MSCI restrictions and the October drop.</p>
+      </div>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+  <section class="slide" id="slide-04">
+    <div class="slide-content">
+      <div class="sec-eyebrow">Details</div>
+      <h2 class="sec-title">Mandiri paid out 79 percent of earnings and BRI retained roughly Rp 4.55 trillion while both expanded lending, and BRI’s capital ratio fell 2.03 points.</h2>
+      <p class="sec-lead">"At the bank level, the central question is what remains after payouts."</p>
+      <div class="evidence-grid">
+        <div class="evidence-card">
+          <div class="ev-tag">BANK DATA A</div>
+          <div class="ev-title">Mandiri</div>
+          <div class="ev-body">Rp 44.47 trillion in dividends from 2025 earnings, a reported payout ratio of 79 percent, while lending expanded 13.4 percent.</div>
+        </div>
+        <div class="evidence-card">
+          <div class="ev-tag">BANK DATA B</div>
+          <div class="ev-title">BRI dividends</div>
+          <div class="ev-body">Rp 52.10 trillion against attributable profit of Rp 56.65 trillion for fiscal 2025, leaving roughly Rp 4.55 trillion in retained earnings.</div>
+        </div>
+        <div class="evidence-card">
+          <div class="ev-tag">BANK DATA C</div>
+          <div class="ev-title">BRI lending</div>
+          <div class="ev-body">Year-on-year loan growth of 16.2 percent in the first-half 2026 presentation.</div>
+        </div>
+        <div class="evidence-card">
+          <div class="ev-tag">BANK DATA D</div>
+          <div class="ev-title">BRI capital</div>
+          <div class="ev-body">Total capital adequacy ratio from 23.52 percent in December 2025 to 21.49 percent in June 2026.</div>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Not a verdict on payouts</div>
+        <p>Investors need clarity on whether distributions leave capacity for growth, "recognizing, of course, that a lower payout is not automatically superior."</p>
+      </div>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+  <section class="slide" id="slide-05">
+    <div class="slide-content">
+      <div class="sec-eyebrow">Framework</div>
+      <h2 class="sec-title">Danantara is expected to fund itself mainly from state-owned enterprise dividends, while the state banks paying them also need that capital for state-backed lending.</h2>
+      <p class="sec-lead">"Indonesia Got Rugpulled" by TSCS points to the dynamic; S&amp;P Global Ratings expects state-owned enterprise dividends to be Danantara’s principal funding source.</p>
+      <p class="body-text">"The authors question whether heavy dividend payouts and rapid credit expansion can proceed together without straining bank capital."</p>
+      <p class="body-text">For shareholders the tension raises questions about future lending capacity, dividend sustainability and potential capital calls. "Danantara thus enters the picture directly through its funding relationship with state banks."</p>
+      <p class="body-text">"The pertinent question is whether Mandiri and BRI faced compounded pressure from their dividend commitments and lending mandates." Answering it requires comparing banks across ownership models.</p>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+  <section class="slide" id="slide-06">
+    <div class="slide-content">
+      <div class="sec-eyebrow">Gap</div>
+      <h2 class="sec-title">Announcing a disclosure rule does not show that investors can identify beneficial owners or see how prices form, as the Bayan trades illustrate.</h2>
+      <p class="sec-lead">MSCI’s notice cited persistent ownership opacity and suspected coordinated trading, noting investor demands for consistent reform enforcement.</p>
+      <div class="diagnosis-grid">
+        <div class="diag-col neutral">
+          <div class="diag-header">What an announcement shows</div>
+          <div class="diag-item"><span class="diag-icon">&#8226;</span><span>A disclosure rule exists on paper</span></div>
+          <div class="diag-item"><span class="diag-icon">&#8226;</span><span>Regulators have stated an intention</span></div>
+          <div class="diag-item"><span class="diag-icon">&#8226;</span><span>A response to MSCI’s technical concerns has been made</span></div>
+          <div class="diag-item"><span class="diag-icon">&#8226;</span><span>Reported prices for individual transactions</span></div>
+        </div>
+        <div class="diag-col neutral">
+          <div class="diag-header">What investors need demonstrated</div>
+          <div class="diag-item"><span class="diag-icon">&#8226;</span><span>Who the beneficial owners are and who holds voting control</span></div>
+          <div class="diag-item"><span class="diag-icon">&#8226;</span><span>How share prices are formed</span></div>
+          <div class="diag-item"><span class="diag-icon">&#8226;</span><span>What the rules uncover and how regulators act on the findings</span></div>
+          <div class="diag-item"><span class="diag-icon">&#8226;</span><span>The valuation basis for transactions such as Bayan’s</span></div>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Bayan, Oct. 2026</div>
+        <p>Roughly 10.08 billion shares at Rp 2,588 on Oct. 7 against 500,000 at Rp 11,200 in mid-October. "the price gap establishes neither misconduct nor asset stripping."</p>
+      </div>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+  <section class="slide" id="slide-07">
+    <div class="slide-content">
+      <div class="sec-eyebrow">Recommendations</div>
+      <h2 class="sec-title">Indonesia’s homework is to check bank capital after dividends, Danantara’s claims on it, and what disclosure rules actually reveal.</h2>
+      <p class="sec-lead">Resolving MSCI’s concerns would give investors grounds to reconsider Indonesia, but the governance and capital questions "remain relevant regardless of index status."</p>
+      <div class="rec-list">
+        <div class="rec-item">
+          <div class="rec-num">1</div>
+          <div class="rec-content">
+            <div class="rec-title">Banks</div>
+            <div class="rec-body">Evaluate whether dividend commitments leave sufficient capital for planned lending and unexpected shocks, adjusting payouts where necessary.</div>
+          </div>
+        </div>
+        <div class="rec-item">
+          <div class="rec-num">2</div>
+          <div class="rec-content">
+            <div class="rec-title">Danantara</div>
+            <div class="rec-body">Assess whether its funding demands conflict with the capital needs of the enterprises supplying its cash flows.</div>
+          </div>
+        </div>
+        <div class="rec-item">
+          <div class="rec-num">3</div>
+          <div class="rec-content">
+            <div class="rec-title">Regulators</div>
+            <div class="rec-body">Demonstrate what disclosure rules uncover and how they act on the findings.</div>
+          </div>
+        </div>
+        <div class="rec-item">
+          <div class="rec-num">4</div>
+          <div class="rec-content">
+            <div class="rec-title">Explain the trades</div>
+            <div class="rec-body">Give transparent explanations of beneficial ownership, voting control and valuation basis for transactions such as Bayan’s.</div>
+          </div>
+        </div>
+      </div>
+      <blockquote>
+        <p>I would simply like to see their calculations, and what policies changed because of them.</p>
+        <cite>&mdash; </cite>
+      </blockquote>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+  <section class="slide" id="slide-08">
+    <div class="slide-content">
+      <div class="sec-eyebrow">References</div>
+      <h2 class="sec-title">References</h2>
+      <div class="ref-section">
+        <div class="ref-group-title">Works and sources named in the column</div>
+        <div class="ref-entry"><span class="ref-num">[1]</span>CNA and Reuters, reporting President Prabowo Subianto’s remarks at the Oct. 21, 2026, cabinet meeting.</div>
+        <div class="ref-entry"><span class="ref-num">[2]</span>IDNFinancials, reporting the Jakarta Composite Index fall after Oct. 16, 2026, and the Bayan Resources share transactions.</div>
+        <div class="ref-entry"><span class="ref-num">[3]</span>Kontan, reporting the Oct. 16, 2026, share-price falls of Mandiri, BRI and BCA.</div>
+        <div class="ref-entry"><span class="ref-num">[4]</span>MNC Sekuritas, cited for 2025 net foreign selling in BCA and Mandiri.</div>
+        <div class="ref-entry"><span class="ref-num">[5]</span>MSCI, October 2026 notice proposing a consultation on Indonesia’s market classification.</div>
+        <div class="ref-entry"><span class="ref-num">[6]</span>S&amp;P Global Ratings, cited on state-owned enterprise dividends as Danantara’s principal funding source.</div>
+        <div class="ref-entry"><span class="ref-num">[7]</span>Schein, E. H., cited on shared assumptions in organisational culture.</div>
+        <div class="ref-entry"><span class="ref-num">[8]</span>Strategist and Tactician, “Indonesia Got Rugpulled”, TSCS.</div>
+        <div class="ref-entry"><span class="ref-num">[9]</span>Bank Mandiri and Bank Rakyat Indonesia, dividend, lending and capital disclosures for 2025 and the first half of 2026.</div>
+        <div class="ref-group-title">Source Article</div>
+        <div class="ref-entry"><span class="ref-num">[10]</span>Tambun, T. (2026, November 28). Can patriotism fix our flaws?. <em>The Jakarta Post</em>. <a href="https://www.thejakartapost.com/opinion/2026/11/28/can-patriotism-fix-indonesias-underlying-problems" target="_blank" rel="noopener">https://www.thejakartapost.com/opinion/2026/11/28/can-patriotism-fix-indonesias-underlying-problems</a></div>
+      </div>
+    </div>
+    <footer class="slide-footer">&copy; 2026 Dr. Toronata Tambun</footer>
+  </section>
+
+</div>
+
+<div id="nav-btns">
+  <button class="nav-btn" id="btn-up">&uarr;</button>
+  <button class="nav-btn" id="btn-down">&darr;</button>
+</div>
+
+<script>
+  const SECTIONS = ["slide-title", "slide-01", "slide-02", "slide-03", "slide-04", "slide-05", "slide-06", "slide-07", "slide-08"];
+  let activeIdx = 0;
+  function setActive(id) {
+    const idx = SECTIONS.indexOf(id); if (idx === -1) return; activeIdx = idx;
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.target === id));
+    const bar = document.getElementById('trainbar');
+    document.querySelectorAll('.carriage').forEach(c => c.classList.toggle('active', c.dataset.target === id));
+    const activeC = bar.querySelector('.carriage.active');
+    if (activeC) bar.scrollTo({ left: activeC.offsetLeft - bar.offsetWidth/2 + activeC.offsetWidth/2, behavior: 'smooth' });
+  }
+  const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }); }, { threshold: 0.35 });
+  SECTIONS.forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el); });
+  document.querySelectorAll('.nav-item, .carriage').forEach(el => {
+    el.addEventListener('click', () => document.getElementById(el.dataset.target)?.scrollIntoView({ behavior: 'smooth' }));
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); document.getElementById(SECTIONS[Math.min(activeIdx+1,SECTIONS.length-1)])?.scrollIntoView({ behavior:'smooth' }); }
+    if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); document.getElementById(SECTIONS[Math.max(activeIdx-1,0)])?.scrollIntoView({ behavior:'smooth' }); }
+  });
+  document.getElementById('btn-down').addEventListener('click', () => document.getElementById(SECTIONS[Math.min(activeIdx+1,SECTIONS.length-1)])?.scrollIntoView({ behavior:'smooth' }));
+  document.getElementById('btn-up').addEventListener('click', () => document.getElementById(SECTIONS[Math.max(activeIdx-1,0)])?.scrollIntoView({ behavior:'smooth' }));
+</script>
+</body>
+</html>
